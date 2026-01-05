@@ -1,0 +1,36 @@
+const mongoose = require("mongoose");
+
+const ManufacturerSchema = new mongoose.Schema(
+  {
+    companyName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    location: {
+      type: String,
+      required: true,
+    },
+    email: {
+  type: String,
+  required: true,
+  unique: true,
+  lowercase: true,
+},
+    gst: {
+      type: String,
+      unique: true,
+      sparse: true, // allows empty GST
+    },
+    contact: {
+      type: String,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Manufacturer", ManufacturerSchema);
